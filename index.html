@@ -262,7 +262,7 @@ footer{background:#163a6b;color:#dbe9fb;font-size:14px}
    <h2 class="rv">Đặt sổ</h2>
    <div class="packs" id="packs"></div>
    <label class="f">Họ tên<input type="text" id="name" required></label>
-   <label class="f">Số điện thoại<input type="tel" id="phone" inputmode="tel" pattern="0[0-9]{9}" title="Số điện thoại 10 số, bắt đầu bằng 0" required></label>
+   <label class="f">Số điện thoại<input type="tel" id="phone" inputmode="tel" pattern="0[0-9]{9}" maxlength="13" placeholder="VD: 0912345678" title="Số điện thoại 10 số, bắt đầu bằng 0" required></label>
    <div class="adr">
     <label class="f">Tỉnh / Thành phố<select id="prov" required><option value="">Chọn tỉnh, thành</option></select></label>
     <label class="f">Phường / Xã<select id="ward" required disabled><option value="">Chọn phường, xã</option></select></label>
@@ -389,5 +389,6 @@ $('f').addEventListener('submit',async e=>{
 });
 }
 </script>
+<script>(()=>{const ph=document.getElementById('phone');ph.addEventListener('input',()=>{let v=ph.value.replace(/^\s*\+?84/,'0').replace(/\D/g,'').slice(0,10);if(v!==ph.value)ph.value=v;ph.setCustomValidity(v&&!/^0\d{9}$/.test(v)?'Số điện thoại cần đủ 10 số, bắt đầu bằng 0 (đang có '+v.length+' số)':'')});})();</script>
 </body>
 </html>
