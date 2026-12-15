@@ -212,6 +212,12 @@ footer{background:#163a6b;color:#dbe9fb;font-size:14px}
 @keyframes fl3b{0%,100%{transform:translateZ(60px) rotate(-7deg) rotateY(12deg) translateY(0)}50%{transform:translateZ(60px) rotate(-5deg) rotateY(6deg) translateY(-16px)}}
 .stage .tag{background:#ffffffe6;z-index:2}
 @media(max-width:760px){.hero .stage{height:300px}}
+.stage2{position:relative;aspect-ratio:1/1;width:100%;max-width:520px;margin:0 auto;perspective:1200px}
+.stage2 .glow{left:20%;top:10%;opacity:.5}
+.stage2::before{content:'';position:absolute;left:24%;right:18%;bottom:3%;height:8%;border-radius:50%;background:radial-gradient(closest-side,#000a,#0000);filter:blur(10px)}
+.tilt2{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.s1{position:absolute;width:58%;height:auto;left:21%;bottom:8%;filter:drop-shadow(0 30px 34px rgba(0,8,30,.5)) drop-shadow(0 6px 10px rgba(0,8,30,.3));animation:fl4 6.5s ease-in-out infinite}
+@keyframes fl4{0%,100%{transform:rotate(5deg) rotateY(-16deg) translateY(0)}50%{transform:rotate(3deg) rotateY(-8deg) translateY(-14px)}}
 </style>
 </head>
 <body>
@@ -287,7 +293,7 @@ footer{background:#163a6b;color:#dbe9fb;font-size:14px}
 
 <section class="band">
  <div class="wrap story">
-  <img class="pic rv" src="spec.webp" width="900" height="900" loading="lazy" decoding="async" alt="Sổ Soul Diary bìa cứng trắng chuyển xanh, một cuốn mặt trước và năm cuốn xếp cạnh nhau">
+  <div class="stage2 rv" role="img" aria-label="Sổ Soul Diary bìa cứng trắng chuyển xanh"><span class="glow"></span><div class="tilt2" id="tilt2"><img class="s1" src="single.webp" width="596" height="820" loading="lazy" decoding="async" alt=""></div></div>
   <div>
    <h2 class="rv">Thông tin sản phẩm</h2>
    <table class="rv spec"><tbody id="spec"></tbody></table>
@@ -531,6 +537,13 @@ if(matchMedia('(hover:hover)').matches){hd.addEventListener('mousemove',e=>{cons
 addEventListener('deviceorientation',e=>{if(e.gamma==null)return;user=Date.now();set(Math.max(-20,Math.min(20,e.gamma*.6)),Math.max(-12,Math.min(12,(e.beta-45)*-.3)))});
 addEventListener('scroll',()=>{if(Date.now()-user<1500)return;const y=Math.min(scrollY,600);set(-Math.min(18,y/30),Math.min(10,y/60))},{passive:true});
 (function loop(){if(Date.now()-user>1500&&scrollY<40){ph+=.012;set(Math.sin(ph)*12,Math.sin(ph*.7)*5)}requestAnimationFrame(loop)})();})();
+</script>
+<script>
+(()=>{const t=document.getElementById('tilt2');if(!t)return;const sec=t.closest('section');let user=0,ph=1;
+const set=(x,y)=>{t.style.setProperty('--ry',x.toFixed(2)+'deg');t.style.setProperty('--rx',y.toFixed(2)+'deg')};
+if(matchMedia('(hover:hover)').matches){sec.addEventListener('mousemove',e=>{const r=t.getBoundingClientRect();user=Date.now();set(Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/innerWidth*2))*22,Math.max(-1,Math.min(1,-(e.clientY-r.top-r.height/2)/innerHeight*2))*12)})}
+addEventListener('scroll',()=>{if(Date.now()-user<1500)return;const r=t.getBoundingClientRect();const k=(r.top+r.height/2-innerHeight/2)/innerHeight;if(Math.abs(k)<1.2){user=Date.now()-1000;set(k*-20,k*8)}},{passive:true});
+(function loop(){if(Date.now()-user>1500){ph+=.012;set(Math.sin(ph)*12,Math.sin(ph*.7)*5)}requestAnimationFrame(loop)})();})();
 </script>
 </body>
 </html>
