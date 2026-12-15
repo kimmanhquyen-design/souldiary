@@ -118,7 +118,7 @@ form{display:grid;gap:16px}
 select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}select:disabled{opacity:.55}
 .hint{margin:-6px 0 0;font-size:13px;color:var(--mute)}
 label.f{display:grid;gap:6px;font-weight:600}
-select,input[type=text],input[type=tel],textarea{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+select,input[type=text],input[type=tel],input[type=email],textarea{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
 button{font:inherit;font-weight:700;font-size:17px;min-height:48px;border:0;border-radius:12px;background:var(--wine);color:#fff;cursor:pointer;padding:12px 22px}
 .sum{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px);box-shadow:0 24px 50px #0d3a7822;position:sticky;top:20px}
 .sh{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:14px;align-items:center;padding-bottom:16px;border-bottom:1px dashed var(--line)}
@@ -174,6 +174,10 @@ footer{background:#163a6b;color:#dbe9fb;font-size:14px}
 .mus.on i span{animation:eq 0.9s infinite ease-in-out}.mus.on i span:nth-child(2){animation-delay:.2s}.mus.on i span:nth-child(3){animation-delay:.4s}
 @keyframes eq{50%{height:14px}}
 @media(max-width:760px){.mus{top:84px;bottom:auto;right:10px;padding:9px 12px;font-size:13px}}
+.sig{display:flex;gap:12px;align-items:flex-start;margin-top:12px;border:2px dashed #9cc3f0;border-radius:14px;padding:14px;cursor:pointer;background:linear-gradient(135deg,#f5f9ff,#eaf3fd)}
+.sig input{width:20px;height:20px;margin-top:3px;accent-color:#1c6fd1;flex:none}.sig b{display:block;color:#0d3a78}.sig small{color:var(--mute)}
+.sig:has(input:checked){border-style:solid;border-color:var(--wine)}.sigx{display:grid;gap:10px;margin-top:10px}.sigx textarea{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;resize:vertical;background:var(--bg);color:var(--ink)}
+:root[data-theme=dark] .sig{background:#12233a}:root[data-theme=dark] .sig b{color:#cfe2fb}
 </style>
 </head>
 <body>
@@ -275,6 +279,8 @@ footer{background:#163a6b;color:#dbe9fb;font-size:14px}
    <div class="cdw sm"><span class="cdt">Ưu đãi 129.000 VNĐ kết thúc sau</span><div class="cd" data-cd><div><b>--</b>ngày</div><div><b>--</b>giờ</div><div><b>--</b>phút</div><div><b>--</b>giây</div></div><small>Kết thúc lúc 23:59 ngày 31/12/2026</small></div>
    <p class="live" data-live hidden></p>
    <div class="packs" id="packs"></div>
+   <label class="sig"><input type="checkbox" id="sig"><span><b>✍️ Thêm chữ ký diễn giả Kim Mạnh Quyền</b><small>Kèm một lời nhắn viết tay dành riêng cho bạn · +20.000 VNĐ/cuốn</small></span></label>
+   <div class="sigx" id="sigx" hidden><label class="f">Tên người nhận chữ ký<input type="text" id="sigto" maxlength="40" placeholder="VD: Minh Anh"></label><label class="f">Một lời nhắn bạn muốn nhận từ anh Quyền <small>(không bắt buộc)</small><textarea id="sigmsg" maxlength="150" rows="2" placeholder="VD: Chúc em năm 2027 thật vững vàng với con đường mình chọn"></textarea></label></div>
    <label class="f">Họ tên<input type="text" id="name" required></label>
    <label class="f">Số điện thoại<input type="tel" id="phone" inputmode="tel" pattern="0[0-9]{9}" maxlength="13" placeholder="VD: 0912345678" title="Số điện thoại 10 số, bắt đầu bằng 0" required></label>
    <label class="f">Email để nhận xác nhận đơn (nên điền)<input type="email" id="email" inputmode="email" autocomplete="email" maxlength="100" placeholder="ban@gmail.com"></label>
@@ -295,6 +301,7 @@ footer{background:#163a6b;color:#dbe9fb;font-size:14px}
    <div class="sh"><img src="single.webp" width="596" height="820" alt=""><div><b>Sổ Soul Diary</b><small>Bìa cứng · A5 · 240 trang</small></div><span class="qty" id="sQty"></span></div>
    <dl>
     <dt>Tiền sổ</dt><dd id="sAmt"></dd>
+    <dt id="sSigL" hidden>Chữ ký + lời nhắn</dt><dd id="sSig" hidden></dd>
     <dt>Phí ship <small>(dự kiến, toàn quốc)</small></dt><dd id="sShip"></dd>
     <dt style="grid-column:1/-1;border-top:1px solid var(--line);height:0;margin-top:4px"></dt><dt class="tl">Tổng thanh toán</dt><dd class="tot" id="sTot"></dd>
    </dl>
@@ -381,15 +388,15 @@ const opt=t=>{const o=document.createElement('option');o.value=o.textContent=t;r
 VN.forEach((p,i)=>{const o=opt(p[0]);o.value=i;$('prov').append(o)});
 $('prov').addEventListener('change',()=>{const w=$('ward');w.length=1;const p=VN[$('prov').value];w.disabled=!p;if(p)[...p[1]].sort(cmp).forEach(n=>w.append(opt(n)))});
 const addr=()=>`${$('street').value.trim()}, ${$('ward').value}, ${VN[$('prov').value][0]}`;
-const pick=()=>packs[+document.querySelector('input[name=pk]:checked').value];
-const upd=()=>{const k=pick();$('sQty').textContent=k.l;$('sAmt').textContent=fmt(k.p);$('sShip').textContent=fmt(SHIP);$('sTot').textContent=fmt(k.p+SHIP);};
-$('packs').addEventListener('change',upd);upd();
+const SIG=20000;const pick=()=>{const b=packs[+document.querySelector('input[name=pk]:checked').value],fee=$('sig').checked?SIG*b.q:0;return {...b,p:b.p+fee,bp:b.p,fee}};
+const upd=()=>{const k=pick();$('sQty').textContent=k.l;$('sAmt').textContent=fmt(k.bp);$('sSig').textContent=fmt(k.fee);$('sSig').hidden=$('sSigL').hidden=!k.fee;$('sigx').hidden=!k.fee;$('sigto').required=!!k.fee;$('sShip').textContent=fmt(SHIP);$('sTot').textContent=fmt(k.p+SHIP);};
+$('packs').addEventListener('change',upd);$('sig').addEventListener('change',upd);upd();
 $('contact').innerHTML='Phí ship là ước tính, người bán sẽ gọi xác nhận đơn và phí ship chính xác trước khi gửi hàng. Hỏi nhanh qua Zalo: <a href="https://zalo.me/0888436983">0888 436 983</a>';
 const ico={zl:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2C6.5 2 2 5.9 2 10.7c0 2.7 1.4 5.1 3.7 6.7L5 21l4.1-2.2c.9.2 1.9.4 2.9.4 5.5 0 10-3.9 10-8.6S17.5 2 12 2z"/></svg>',ms:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2C6.4 2 2 6.1 2 11.6c0 2.9 1.2 5.4 3.2 7.1V22l3-1.6c1.1.3 2.3.5 3.8.5 5.6 0 10-4.1 10-9.6S17.6 2 12 2zm1 12.9-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 5-2.7-5.5 5.8z"/></svg>'};
 $('f').addEventListener('submit',async e=>{
  e.preventDefault();
  const k=pick(),v=id=>$(id).value.trim();
- const pv=payv(),o={qty:k.q,name:v('name'),phone:v('phone'),email:v('email'),addr:addr(),note:v('note'),pay:pv};
+ const pv=payv(),o={qty:k.q,name:v('name'),phone:v('phone'),email:v('email'),addr:addr(),note:v('note'),pay:pv,sig:$('sig').checked,sigto:v('sigto'),sigmsg:v('sigmsg')};
  $('go').disabled=true;$('go').textContent='Đang gửi đơn…';
  try{
   const r=await fetch(API,{method:'POST',body:JSON.stringify(o),credentials:'omit',redirect:'follow'});
@@ -419,7 +426,7 @@ if(!t)document.querySelectorAll('.cdt').forEach(e=>e.textContent='Ưu đãi đã
 if(typeof d.left==='number')document.querySelectorAll('[data-left]').forEach(e=>e.textContent=d.left);
 if(d.d24>0)document.querySelectorAll('[data-live]').forEach(e=>{e.textContent=d.d24+' người đã đặt sổ trong 24 giờ qua';e.hidden=false});}).catch(()=>{});})();
 /* Tuyết rơi nhẹ */
-(()=>{const c=document.getElementById('snow');if(matchMedia('(prefers-reduced-motion: reduce)').matches){c.remove();return}
+(()=>{const c=document.getElementById('snow');
 const x=c.getContext('2d');let W,H,fl=[],dpr=Math.min(devicePixelRatio||1,2);const N=innerWidth<760?28:60;
 const rs=()=>{W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};rs();addEventListener('resize',rs);
 const mk=y=>({x:Math.random()*W,y:y??-10,r:1.2+Math.random()*2.8,v:.35+Math.random()*.9,w:Math.random()*6.28,a:.45+Math.random()*.45});
