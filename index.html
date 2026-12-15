@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sổ SoulDiary xả kho</title>
+<title>Soul Diary · 90 ngày định hình năm 2027 | by Kim Mạnh Quyền</title>
+<meta name="description" content="Sổ nhật ký tinh thần 90 ngày, hơn 1.000 bạn trẻ đã dùng. Lô cuối 129.000 VNĐ (giá gốc 400.000 VNĐ), freeship từ 2 cuốn, có ký tặng. Ưu đãi đến 31/12.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kimmanhquyen-design.github.io/souldiary/">
+<meta property="og:title" content="Soul Diary · 90 ngày định hình năm 2027 của bạn">
+<meta property="og:description" content="Hơn 1.000 bạn trẻ đã dùng. Lô cuối 129.000 VNĐ (giá gốc 400.000), freeship từ 2 cuốn, ký tặng bởi Kim Mạnh Quyền. Ưu đãi đến 23:59 ngày 31/12.">
+<meta property="og:image" content="https://kimmanhquyen-design.github.io/souldiary/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="stack.webp">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,500&family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -173,12 +181,18 @@ footer{background:#163a6b;color:#dbe9fb;font-size:14px}
 .mus i{display:inline-flex;gap:2px;align-items:flex-end;height:14px}.mus i span{width:3px;background:#1c6fd1;border-radius:2px;height:4px}
 .mus.on i span{animation:eq 0.9s infinite ease-in-out}.mus.on i span:nth-child(2){animation-delay:.2s}.mus.on i span:nth-child(3){animation-delay:.4s}
 @keyframes eq{50%{height:14px}}
-@media(max-width:760px){.mus{top:84px;bottom:auto;right:10px;padding:9px 12px;font-size:13px}}
+@media(max-width:760px){.mus{top:auto;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 76px);right:12px;width:46px;height:46px;padding:0;justify-content:center}.mus #must{display:none}}
 .sig{display:flex;gap:12px;align-items:flex-start;margin-top:12px;border:2px dashed var(--line);border-radius:14px;padding:14px;cursor:pointer;background:transparent}
 .sig input{width:20px;height:20px;margin-top:3px;accent-color:#1c6fd1;flex:none}.sig b{display:block;color:var(--ink)}.sig small{color:var(--mute)}
 .sig:has(input:checked){border-style:solid;border-color:var(--wine);background:var(--blush)}.sigx{display:grid;gap:10px;margin-top:10px}.sigx textarea{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;resize:vertical;background:var(--bg);color:var(--ink)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .price strong{background:linear-gradient(100deg,#fff 40%,#9fd0ff 50%,#fff 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}:root:not([data-theme=light]) .price s{color:#c9d8ec}}
 :root[data-theme=dark] .price strong{background:linear-gradient(100deg,#fff 40%,#9fd0ff 50%,#fff 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:13px;color:light-dark(#1c6fd1,#8cc2ff);margin:0 0 10px}
+.pages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}.pages figure{margin:0}.pages img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:12px;display:block;box-shadow:0 10px 26px #0d3a7826}.pages figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.4}
+@media(max-width:760px){.pages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.giftsec{background:var(--blush)}.gbtn{display:flex;flex-wrap:wrap;gap:12px}.cta.ghost{background:transparent;color:var(--wine);border:2px solid var(--wine)}
+.qa{display:grid;gap:10px;max-width:820px}.qa details{border:1.5px solid var(--line);border-radius:12px;padding:14px 18px;background:var(--bg)}.qa summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}.qa summary::-webkit-details-marker{display:none}.qa summary:after{content:'+';font-size:22px;line-height:1;color:var(--wine)}.qa details[open] summary:after{content:'–'}.qa p{margin:10px 0 0;color:var(--mute)}
+@media(max-width:760px){.hero{display:flex;flex-direction:column;align-items:stretch;gap:0}.hero>div:first-child{display:contents}.hero>*{order:20}.hero .eyebrow{order:1;font-size:12px}.hero h1{order:2}.hero .stage{order:3;height:230px;aspect-ratio:auto;margin:4px 0 14px}.hero .stage .tag{display:none}.hero .price{order:4}.hero .stock{order:5;align-self:flex-start}.hero .shipnote{order:6;margin-top:8px}.hero .live{order:7;align-self:flex-start}.hero .cta{order:8;text-align:center;width:100%;box-sizing:border-box}.hero .cdw{order:9}.hero .slogan{order:10;margin-top:18px}.hero .desc{order:11}.hero .gal,.hero br{display:none}}
 </style>
 </head>
 <body>
@@ -187,11 +201,12 @@ footer{background:#163a6b;color:#dbe9fb;font-size:14px}
   <nav><span class="logo"><b>SOUL DIARY</b><small>by Kim Mạnh Quyền</small></span><a href="#dat-hang">Đặt sổ</a></nav>
   <div class="hero">
    <div>
-    <h1>Sổ nhật ký Soul Diary, xả kho lô cuối</h1>
+    <p class="eyebrow">Sổ nhật ký Soul Diary · Lô cuối, giá xả kho</p>
+    <h1>90 ngày định hình năm 2027 của bạn</h1>
     <p class="slogan">“Hành trình lắng nghe và yêu thương chính mình”</p>
-    <p>Nhật ký tinh thần 90 ngày do đội ngũ Soul Recharge cùng Kim Mạnh Quyền phát triển. Mỗi ngày 10 phút buổi sáng, 10 phút buổi tối để hiểu mình và chăm sóc sức khỏe tinh thần. Lô cuối cùng, không in thêm. Món quà Quyền muốn dành tặng bạn để chậm lại, nhìn lại mình và lên kế hoạch 90 ngày cho năm 2027.</p>
+    <p class="desc">Nhật ký tinh thần 90 ngày do đội ngũ Soul Recharge cùng Kim Mạnh Quyền phát triển. Mỗi ngày 10 phút buổi sáng, 10 phút buổi tối để hiểu mình và chăm sóc sức khỏe tinh thần. Lô cuối cùng, không in thêm. Món quà Quyền muốn dành tặng bạn để chậm lại, nhìn lại mình và lên kế hoạch 90 ngày cho năm 2027.</p>
     <div class="price"><strong>129.000 <em>VNĐ</em></strong><s>400.000 VNĐ</s></div>
-    <span class="stock"><i></i><span>Chỉ còn <span data-left>50</span> cuốn cuối cùng</span></span><span class="shipnote">Chưa gồm phí ship · thanh toán khi nhận hàng</span><p class="live" data-live hidden></p><div class="cdw"><span class="cdt">Ưu đãi 129.000 VNĐ kết thúc sau</span><div class="cd" data-cd><div><b>--</b>ngày</div><div><b>--</b>giờ</div><div><b>--</b>phút</div><div><b>--</b>giây</div></div><small>Kết thúc lúc 23:59 ngày 31/12/2026</small></div>
+    <span class="stock"><i></i><span>Chỉ còn <span data-left>50</span> cuốn cuối cùng</span></span><span class="shipnote">Freeship đơn từ 2 cuốn · thanh toán khi nhận hàng</span><p class="live" data-live hidden></p><div class="cdw"><span class="cdt">Ưu đãi 129.000 VNĐ kết thúc sau</span><div class="cd" data-cd><div><b>--</b>ngày</div><div><b>--</b>giờ</div><div><b>--</b>phút</div><div><b>--</b>giây</div></div><small>Kết thúc lúc 23:59 ngày 31/12/2026</small></div>
     <a class="cta" href="#dat-hang">Đặt ngay</a>
    </div>
    <div class="stage" role="img" aria-label="Sổ Soul Diary bìa cứng trắng chuyển xanh, một cuốn mặt trước và năm cuốn xếp cạnh nhau">
@@ -240,6 +255,19 @@ footer{background:#163a6b;color:#dbe9fb;font-size:14px}
  </div>
 </section>
 
+<section class="band inside">
+ <div class="wrap">
+  <h2 class="rv">Bên trong cuốn sổ</h2>
+  <p class="rv">Mỗi trang được thiết kế sẵn, bạn chỉ cần mở ra và trả lời vài câu hỏi. Không cần biết viết hay.</p>
+  <div class="rv pages">
+   <figure><img src="page2.webp" width="800" height="1198" loading="lazy" decoding="async" alt="Trang hướng dẫn sử dụng nhật ký tinh thần: khởi đầu ngày mới và nhìn lại một ngày"><figcaption>Hướng dẫn rõ ràng cho buổi sáng và buổi tối</figcaption></figure>
+   <figure><img src="page1.webp" width="800" height="1198" loading="lazy" decoding="async" alt="Trang Kế hoạch hôm nay với mục tiêu chính, điều biết ơn và lời khẳng định"><figcaption>Kế hoạch hôm nay, điều biết ơn, lời khẳng định</figcaption></figure>
+   <figure><img src="page3.webp" width="800" height="1198" loading="lazy" decoding="async" alt="Trang trích dẫn truyền cảm hứng nền xanh"><figcaption>Trang truyền cảm hứng xen giữa hành trình</figcaption></figure>
+   <figure><img src="page4.webp" width="800" height="1198" loading="lazy" decoding="async" alt="Trang Nhìn lại hành trình 90 ngày với 9 cục pin cảm xúc"><figcaption>Nhìn lại 90 ngày: bạn đã thay đổi ra sao</figcaption></figure>
+  </div>
+ </div>
+</section>
+
 <section class="band jr">
  <div class="wrap">
   <h2 class="rv">90 ngày với Soul Diary sẽ thay đổi điều gì?</h2>
@@ -263,7 +291,7 @@ footer{background:#163a6b;color:#dbe9fb;font-size:14px}
   <div>
    <h2 class="rv">Vì sao chỉ còn 129.000 VNĐ?</h2>
    <p class="rv">Soul Diary ra đời năm 2025. Những cuốn đầu tiên được bán với giá 700.000 VNĐ, sau đó sổ được mang tặng học sinh nhiều trường THPT và các bạn sinh viên.</p>
-   <p class="rv">Giờ mình không còn tập trung phát triển dự án này nữa. 50 cuốn cuối cùng nằm trong kho thì không giúp được ai. Vì vậy mình để giá gần bằng tiền in, chỉ mong mỗi cuốn đến tay một người thật sự cần nó.</p>
+   <p class="rv">Đây là lô cuối cùng, in giới hạn và sẽ không tái bản. Thay vì để sổ nằm trong kho, mình để giá gần bằng tiền in, chỉ mong mỗi cuốn đến tay một người thật sự cần nó.</p>
    <p class="rv"><b>Sổ mới nguyên, chất lượng giống hệt cuốn 700.000 VNĐ.</b> Hết 50 cuốn này sẽ không in thêm.</p>
   </div>
   <div class="pb rv" aria-label="So sánh giá">
@@ -273,6 +301,32 @@ footer{background:#163a6b;color:#dbe9fb;font-size:14px}
   </div>
  </div>
 </section>
+<section class="band giftsec">
+ <div class="wrap story">
+  <img class="pic rv" src="sign.webp" width="1100" height="733" loading="lazy" decoding="async" alt="Kim Mạnh Quyền ký tặng lên trang đầu cuốn sổ Soul Diary">
+  <div>
+   <h2 class="rv">Món quà Giáng sinh &amp; Tết có ý nghĩa</h2>
+   <p class="rv">Năm nay, thay vì một món quà dùng xong là quên, hãy tặng người thương 90 ngày để lắng nghe chính mình. Thêm chữ ký và lời nhắn viết tay của diễn giả Kim Mạnh Quyền, cuốn sổ trở thành món quà chỉ dành riêng cho người đó.</p>
+   <ul class="rv perk"><li>Tặng bạn thân, người yêu, em học sinh, đồng nghiệp</li><li>Freeship khi mua từ 2 cuốn</li><li>Ký tặng kèm lời nhắn riêng theo tên người nhận</li></ul>
+   <div class="rv gbtn"><a class="cta" href="#dat-hang" data-pk="2">Mua 2 cuốn · freeship</a><a class="cta ghost" href="#dat-hang" data-pk="3">Mua 3 cuốn · tiết kiệm nhất</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="band faq">
+ <div class="wrap">
+  <h2 class="rv">Câu hỏi thường gặp</h2>
+  <div class="rv qa">
+   <details><summary>Bao lâu thì nhận được sổ?</summary><p>Sổ được gửi qua GHN, thường 1–4 ngày tùy khu vực. Khi gửi hàng, bạn nhận email kèm mã vận đơn để theo dõi (nếu có điền email).</p></details>
+   <details><summary>Tôi có được kiểm tra sổ trước khi trả tiền không?</summary><p>Có. Với đơn thanh toán khi nhận hàng (COD), bạn được xem sổ trước khi trả tiền cho bưu tá.</p></details>
+   <details><summary>Sổ bị lỗi in hoặc hư hỏng khi giao thì sao?</summary><p>Bạn nhắn Zalo 0888 436 983 kèm ảnh, Soul Diary sẽ đổi cuốn mới cho bạn.</p></details>
+   <details><summary>Soul Diary khác gì một cuốn sổ tay bình thường?</summary><p>Sổ tay thường để trống, viết vài hôm là bỏ. Soul Diary có lộ trình 90 ngày với câu hỏi gợi mở cho buổi sáng và buổi tối, cùng các trang nhìn lại hành trình, nên bạn biết mỗi ngày cần viết gì và thấy rõ mình thay đổi ra sao.</p></details>
+   <details><summary>Ký tặng hoạt động thế nào?</summary><p>Khi đặt sổ, bạn tick ô "Thêm chữ ký diễn giả Kim Mạnh Quyền" (+20.000 VNĐ/cuốn), ghi tên người nhận và lời nhắn muốn nhận. Anh Quyền sẽ ký và viết tay lời nhắn lên trang đầu trước khi gửi.</p></details>
+   <details><summary>Phí ship bao nhiêu?</summary><p>Đơn 1 cuốn phí ship 30.000 VNĐ toàn quốc. Đơn từ 2 cuốn được miễn phí ship.</p></details>
+  </div>
+ </div>
+</section>
+
 <section class="band" id="dat-hang">
  <div class="wrap order">
   <form class="rv" id="f" autocomplete="on">
@@ -303,7 +357,7 @@ footer{background:#163a6b;color:#dbe9fb;font-size:14px}
    <dl>
     <dt>Tiền sổ</dt><dd id="sAmt"></dd>
     <dt id="sSigL" hidden>Chữ ký + lời nhắn</dt><dd id="sSig" hidden></dd>
-    <dt>Phí ship <small>(dự kiến, toàn quốc)</small></dt><dd id="sShip"></dd>
+    <dt>Phí ship <small>(freeship từ 2 cuốn)</small></dt><dd id="sShip"></dd>
     <dt style="grid-column:1/-1;border-top:1px solid var(--line);height:0;margin-top:4px"></dt><dt class="tl">Tổng thanh toán</dt><dd class="tot" id="sTot"></dd>
    </dl>
    <ul class="perk"><li>Thanh toán khi nhận hàng hoặc chuyển khoản</li><li>Được kiểm tra sổ trước khi trả tiền</li><li>Giao 2–4 ngày</li></ul>
@@ -363,7 +417,7 @@ const who=[
  ["Muốn sống kỷ luật hơn mà không biết bắt đầu từ đâu","Bắt đầu từ thói quen nhỏ nhất: 10 phút sáng, 10 phút tối. Sau 90 ngày, kỷ luật trở thành con người bạn chứ không còn là cố gắng."],
  ["Sắp bước vào đời và cần một tấm bản đồ về chính mình","Hết 90 ngày, bạn có trong tay cuốn sổ ghi lại điểm mạnh, mục tiêu và bài học của mình. Đó là tư liệu quý khi viết CV, đi phỏng vấn hay đứng trước một lựa chọn lớn."]
 ];
-document.getElementById('gal').innerHTML=[1,2,3,4,5,6].map(i=>`<img src="tang${i}.webp" width="1000" height="667" loading="lazy" decoding="async" alt="Ảnh trao tặng sổ Soul Diary cho học sinh, ảnh ${i}">`).join('');
+document.getElementById('gal').innerHTML=[1,2,3,4,5,6,7,8,9].map(i=>`<img src="tang${i}.webp" width="1000" height="667" loading="lazy" decoding="async" alt="Ảnh trao tặng sổ Soul Diary cho học sinh, ảnh ${i}">`).join('');
 const spec=[["Chất liệu","Giấy Ford kem 100gsm, bìa cứng cao cấp"],["Kích cỡ","Khổ A5"],["Số trang","240 trang"],["Nội dung","Lộ trình 90 ngày yêu thương bản thân: thấu hiểu bản thân, nhật ký hằng ngày, nhìn lại và suy ngẫm"]];
 document.getElementById('spec').innerHTML=spec.map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join('');
 document.getElementById('who').innerHTML=who.map(([q,a])=>`<article><q>${q}</q><p>${a}</p></article>`).join('');
@@ -371,17 +425,17 @@ document.getElementById('feat').innerHTML=feats.map(([t,d])=>`<div><h3>${t}</h3>
 
 const packs=[{q:1,p:129000,l:"1 cuốn"},{q:2,p:239000,l:"2 cuốn"},{q:3,p:329000,l:"3 cuốn"}];
 const fmt=n=>n.toLocaleString('vi-VN')+' VNĐ';
-document.getElementById('packs').innerHTML=packs.map((k,i)=>`<label><input type="radio" name="pk" id="pk${k.q}" value="${i}" ${i?'':'checked'}><b>${k.l}</b><small>${fmt(k.p)}</small>${k.q>1?`<em class="sv">Tiết kiệm ${(129000*k.q-k.p).toLocaleString('vi-VN')}</em>`:'<em class="sv" style="visibility:hidden">-</em>'}</label>`).join('');
+document.getElementById('packs').innerHTML=packs.map((k,i)=>`<label><input type="radio" name="pk" id="pk${k.q}" value="${i}" ${i?'':'checked'}><b>${k.l}</b><small>${fmt(k.p)}</small>${k.q>1?`<em class="sv">Tiết kiệm ${(129000*k.q-k.p).toLocaleString('vi-VN')} · Freeship</em>`:'<em class="sv" style="visibility:hidden">-</em>'}</label>`).join('');
 
 const $=id=>document.getElementById(id);
-const SHIP=30000;
+const SHIPF=30000;const shipOf=q=>q>=2?0:SHIPF;
 const payv=()=>document.querySelector('input[name=pay]:checked').value;
 const F38="0010A0000007270126000697042201122288883866660208QRIBFTTA";
 const tlv=(t,v)=>t+String(v.length).padStart(2,'0')+v;
 const crc=s=>{let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=c&0x8000?(c<<1)^0x1021:c<<1;c&=0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')};
 const vietqr=(amt,memo)=>{const p=tlv('00','01')+tlv('01','12')+tlv('38',F38)+tlv('53','704')+tlv('54',String(amt))+tlv('58','VN')+tlv('62',tlv('08',memo))+'6304';return p+crc(p)};
 const drawQR=(amt,memo)=>{try{const q=qrcode(0,'M');q.addData(vietqr(amt,memo));q.make();$('qimg').src=q.createDataURL(8,4)}catch(e){}};
-const showQR=(memo)=>{const k=pick();drawQR(k.p+SHIP,memo);$('qAmt').textContent=fmt(k.p+SHIP);$('qMemo').textContent=memo;$('qrbox').hidden=false;$('qrbox').scrollIntoView({behavior:'smooth',block:'center'})};
+const showQR=(memo)=>{const k=pick();drawQR(k.p+shipOf(k.q),memo);$('qAmt').textContent=fmt(k.p+shipOf(k.q));$('qMemo').textContent=memo;$('qrbox').hidden=false;$('qrbox').scrollIntoView({behavior:'smooth',block:'center'})};
 document.addEventListener('click',async e=>{const b=e.target.closest('.cpy');if(!b)return;const t=$(b.dataset.c).textContent.replace(/[^0-9A-Za-z ]/g,'').replace(/ VN$/,'').trim();try{await navigator.clipboard.writeText(t);b.textContent='Đã chép'}catch{b.textContent='Bôi đen để chép'}});
 const VN=JSON.parse($('vn').textContent),cmp=(a,b)=>a.replace(/^(Phường|Xã|Đặc khu)\s/,'').localeCompare(b.replace(/^(Phường|Xã|Đặc khu)\s/,''),'vi');
 VN.sort((a,b)=>a[0].localeCompare(b[0],'vi'));
@@ -390,7 +444,7 @@ VN.forEach((p,i)=>{const o=opt(p[0]);o.value=i;$('prov').append(o)});
 $('prov').addEventListener('change',()=>{const w=$('ward');w.length=1;const p=VN[$('prov').value];w.disabled=!p;if(p)[...p[1]].sort(cmp).forEach(n=>w.append(opt(n)))});
 const addr=()=>`${$('street').value.trim()}, ${$('ward').value}, ${VN[$('prov').value][0]}`;
 const SIG=20000;const pick=()=>{const b=packs[+document.querySelector('input[name=pk]:checked').value],fee=$('sig').checked?SIG*b.q:0;return {...b,p:b.p+fee,bp:b.p,fee}};
-const upd=()=>{const k=pick();$('sQty').textContent=k.l;$('sAmt').textContent=fmt(k.bp);$('sSig').textContent=fmt(k.fee);$('sSig').hidden=$('sSigL').hidden=!k.fee;$('sigx').hidden=!k.fee;$('sigto').required=!!k.fee;$('sShip').textContent=fmt(SHIP);$('sTot').textContent=fmt(k.p+SHIP);};
+const upd=()=>{const k=pick();$('sQty').textContent=k.l;$('sAmt').textContent=fmt(k.bp);$('sSig').textContent=fmt(k.fee);$('sSig').hidden=$('sSigL').hidden=!k.fee;$('sigx').hidden=!k.fee;$('sigto').required=!!k.fee;$('sShip').textContent=shipOf(k.q)?fmt(shipOf(k.q)):'Miễn phí';$('sTot').textContent=fmt(k.p+shipOf(k.q));};
 $('packs').addEventListener('change',upd);$('sig').addEventListener('change',upd);upd();
 $('contact').innerHTML='Phí ship là ước tính, người bán sẽ gọi xác nhận đơn và phí ship chính xác trước khi gửi hàng. Hỏi nhanh qua Zalo: <a href="https://zalo.me/0888436983">0888 436 983</a>';
 const ico={zl:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2C6.5 2 2 5.9 2 10.7c0 2.7 1.4 5.1 3.7 6.7L5 21l4.1-2.2c.9.2 1.9.4 2.9.4 5.5 0 10-3.9 10-8.6S17.5 2 12 2z"/></svg>',ms:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2C6.4 2 2 6.1 2 11.6c0 2.9 1.2 5.4 3.2 7.1V22l3-1.6c1.1.3 2.3.5 3.8.5 5.6 0 10-4.1 10-9.6S17.6 2 12 2zm1 12.9-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 5-2.7-5.5 5.8z"/></svg>'};
@@ -462,5 +516,6 @@ const first=e=>{removeEventListener('pointerdown',first,true);removeEventListene
 addEventListener('pointerdown',first,true);addEventListener('keydown',first,true);
 document.addEventListener('visibilitychange',()=>{if(!ac||!on)return;document.hidden?ac.suspend():ac.resume()});})();
 </script>
+<script>document.querySelectorAll('[data-pk]').forEach(a=>a.addEventListener('click',()=>{const r=document.getElementById('pk'+a.dataset.pk);if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}}));</script>
 </body>
 </html>
