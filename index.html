@@ -158,6 +158,10 @@ pre{white-space:pre-wrap;background:var(--blush);border-radius:10px;padding:12px
 footer{background:#163a6b;color:#dbe9fb;font-size:14px}
 .note{font-size:13px;color:var(--mute)}
 @media(max-width:760px){.hero,.story,.order{grid-template-columns:minmax(0,1fr)}}
+.y27{background:linear-gradient(180deg,#f4f8fd,#e6effa)}.lead2{font-size:18px;max-width:46em}.y27g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.5vw,28px);margin-top:clamp(20px,3vw,36px)}.y27g div{background:#fff;border-radius:14px;padding:22px;box-shadow:0 6px 24px rgba(13,58,120,.08)}.y27g b{display:block;font-family:'Playfair Display',serif;font-size:22px;color:#0d3a78;margin-bottom:6px}.gift{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(20px,2.6vw,26px);color:#0d3a78;margin-top:clamp(22px,3vw,34px);text-align:center}
+@media(max-width:760px){.y27g{grid-template-columns:minmax(0,1fr)}}
+:root[data-theme=dark] .y27{background:#0f1c2e}:root[data-theme=dark] .y27g div{background:#16263d}:root[data-theme=dark] .y27g b,:root[data-theme=dark] .gift{color:#7fb6f5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .y27{background:#0f1c2e}:root:not([data-theme=light]) .y27g div{background:#16263d}:root:not([data-theme=light]) .y27g b,:root:not([data-theme=light]) .gift{color:#7fb6f5}}
 </style>
 </head>
 <body>
@@ -168,7 +172,7 @@ footer{background:#163a6b;color:#dbe9fb;font-size:14px}
    <div>
     <h1>Sổ nhật ký Soul Diary, xả kho lô cuối</h1>
     <p class="slogan">“Hành trình lắng nghe và yêu thương chính mình”</p>
-    <p>Nhật ký tinh thần 90 ngày do đội ngũ Soul Recharge cùng Kim Mạnh Quyền phát triển. Mỗi ngày 10 phút buổi sáng, 10 phút buổi tối để hiểu mình và chăm sóc sức khỏe tinh thần. Lô cuối cùng, không in thêm.</p>
+    <p>Nhật ký tinh thần 90 ngày do đội ngũ Soul Recharge cùng Kim Mạnh Quyền phát triển. Mỗi ngày 10 phút buổi sáng, 10 phút buổi tối để hiểu mình và chăm sóc sức khỏe tinh thần. Lô cuối cùng, không in thêm. Món quà Quyền muốn dành tặng bạn để chậm lại, nhìn lại mình và lên kế hoạch 90 ngày cho năm 2027.</p>
     <div class="price"><strong>129.000 <em>VNĐ</em></strong><s>400.000 VNĐ</s></div>
     <span class="stock"><i></i>Chỉ còn 50 cuốn cuối cùng</span><span class="shipnote">Chưa gồm phí ship · thanh toán khi nhận hàng</span><br>
     <a class="cta" href="#dat-hang">Đặt ngay</a>
@@ -182,6 +186,33 @@ footer{background:#163a6b;color:#dbe9fb;font-size:14px}
   </div>
  </div>
 </header>
+
+<section class="band feat">
+ <div class="wrap">
+  <div class="story" style="align-items:end">
+   <div>
+    <h2 class="rv">Hơn 1.000 bạn trẻ đã viết cùng Soul Diary</h2>
+    <p class="rv">Từ năm 2025, Soul Diary đã đến tay học sinh của rất nhiều trường THPT và các bạn sinh viên. Hơn 1.000 bạn đã dùng cuốn sổ, và phần lớn đều tìm được cho mình một định hướng rõ hơn: biết mình muốn gì, cần bỏ bớt điều gì và bước tiếp theo là gì.</p>
+   </div>
+   <div class="rv nums"><div><b>1.000+</b>bạn đã sử dụng</div><div><b>50</b>cuốn cuối cùng</div></div>
+  </div>
+  <div class="rv gal" id="gal"></div>
+ </div>
+</section>
+
+<section class="band y27">
+ <div class="wrap">
+  <h2 class="rv">Cuối năm, ai cũng đang chạy. Bạn có muốn chậm lại một chút?</h2>
+  <p class="rv lead2">Những tuần cuối năm, mọi người lao vào chốt số, kiếm thêm, chạy cho kịp. Nhưng cũng chính lúc này, nhiều người đang lặng lẽ tự hỏi: năm tới mình sẽ đi về đâu?</p>
+  <div class="rv y27g">
+   <div><b>Chậm lại</b>10 phút mỗi sáng và mỗi tối, tách mình khỏi guồng quay để nghe xem bên trong đang nói gì.</div>
+   <div><b>Soi chiếu</b>Nhìn lại một năm đã qua: điều gì làm bạn lớn lên, điều gì nên để lại phía sau.</div>
+   <div><b>Lên kế hoạch 90 ngày</b>90 ngày đầu năm 2027 là quãng vừa đủ để định hình một phương hướng mới và đi những bước đầu tiên thật vững.</div>
+  </div>
+  <p class="rv gift">Soul Diary là món quà Quyền muốn dành tặng bạn cho năm 2027.</p>
+ </div>
+</section>
+
 
 <section class="band feat">
  <div class="wrap">
@@ -210,24 +241,11 @@ footer{background:#163a6b;color:#dbe9fb;font-size:14px}
  </div>
 </section>
 
-<section class="band feat">
- <div class="wrap">
-  <div class="story" style="align-items:end">
-   <div>
-    <h2 class="rv">Đã đến tay học sinh ba trường THPT chuyên</h2>
-    <p>Soul Diary ra đời năm 2025. Khoảng 50 cuốn đã được trao tặng cho học sinh THPT chuyên Hàm Rồng (Thanh Hóa), THPT chuyên Bắc Ninh và THPT chuyên Quảng Ninh. Lô cuối này bán giá gần vốn để cuốn sổ đến với người cần nó.</p>
-   </div>
-   <div class="rv nums"><div><b>~50</b>cuốn đã trao tặng</div><div><b>3</b>trường chuyên</div><div><b>50</b>cuốn còn lại</div></div>
-  </div>
-  <div class="rv gal" id="gal"></div>
- </div>
-</section>
-
 <section class="band why">
  <div class="wrap why2">
   <div>
    <h2 class="rv">Vì sao chỉ còn 129.000 VNĐ?</h2>
-   <p class="rv">Soul Diary được in năm 2025 với 200 cuốn. Những cuốn đầu tiên đã được bán với giá 700.000 VNĐ. Khoảng 50 cuốn được mang tặng học sinh ba trường THPT chuyên ở Thanh Hóa, Bắc Ninh và Quảng Ninh.</p>
+   <p class="rv">Soul Diary ra đời năm 2025. Những cuốn đầu tiên được bán với giá 700.000 VNĐ, sau đó sổ được mang tặng học sinh nhiều trường THPT và các bạn sinh viên.</p>
    <p class="rv">Giờ mình không còn tập trung phát triển dự án này nữa. 50 cuốn cuối cùng nằm trong kho thì không giúp được ai. Vì vậy mình để giá gần bằng tiền in, chỉ mong mỗi cuốn đến tay một người thật sự cần nó.</p>
    <p class="rv"><b>Sổ mới nguyên, chất lượng giống hệt cuốn 700.000 VNĐ.</b> Hết 50 cuốn này sẽ không in thêm.</p>
   </div>
