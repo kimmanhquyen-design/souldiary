@@ -181,7 +181,7 @@ footer{background:#163a6b;color:#dbe9fb;font-size:14px}
 .cdw.sm{margin:0 0 14px}.cdw.sm .cd div{min-width:54px}.cdw.sm .cd b{font-size:20px}
 .live{display:inline-block;margin:12px 0 0;font-weight:700;color:#9a3412;background:#fff1e6;border:1.5px solid #fdba74;border-radius:999px;padding:7px 16px;box-shadow:0 6px 16px #0d3a7814}.live:before{content:'🔥 '}
 .barcd{display:block;font-size:12px;opacity:.85}
-#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}header{position:relative;overflow:clip}header .wrap{position:relative}
+#hoa{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}header{position:relative;overflow:clip}header .wrap{position:relative}
 .mus{position:fixed;z-index:10;right:14px;bottom:max(14px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:10px 16px;background:light-dark(#fffffff0,#16263df0);color:light-dark(#0d3a78,#cfe2fb);font:600 14px "Be Vietnam Pro",system-ui,sans-serif;box-shadow:0 8px 24px #0d3a7833;cursor:pointer}
 .mus i{display:inline-flex;gap:2px;align-items:flex-end;height:14px}.mus i span{width:3px;background:#1c6fd1;border-radius:2px;height:4px}
 .mus.on i span{animation:eq 0.9s infinite ease-in-out}.mus.on i span:nth-child(2){animation-delay:.2s}.mus.on i span:nth-child(3){animation-delay:.4s}
@@ -243,7 +243,7 @@ nav{margin-bottom:18px;min-height:46px;flex-wrap:nowrap;padding-right:56px}nav a
 </head>
 <body>
 <header class="band">
- <canvas id="snow" aria-hidden="true"></canvas>
+ <canvas id="hoa" aria-hidden="true"></canvas>
  <div class="wrap">
   <nav><span class="logo"><b>SOUL DIARY</b><small>by Kim Mạnh Quyền</small></span><a href="#dat-hang">Đặt sổ</a></nav>
   <div class="hero">
@@ -511,15 +511,21 @@ $('f').addEventListener('submit',async e=>{
 (()=>{fetch('https://script.google.com/macros/s/AKfycbyy1gmkoTdphriVw2U17Yukz-rHN3l3YLKtuHblXEjrwvv87GgXvP94BZmz7IH6AfEoFQ/exec?stats=1',{credentials:'omit'}).then(r=>r.json()).then(d=>{
 if(typeof d.left==='number')document.querySelectorAll('[data-left]').forEach(e=>e.textContent=d.left);
 if(d.d24>0)document.querySelectorAll('[data-live]').forEach(e=>{e.textContent=d.d24+' người đã đặt sổ trong 24 giờ qua';e.hidden=false});}).catch(()=>{});})();
-/* Tuyết rơi nhẹ */
-(()=>{const c=document.getElementById('snow');
-const x=c.getContext('2d');let W,H,fl=[],dpr=Math.min(devicePixelRatio||1,2);const N=innerWidth<760?28:60;
-const hd=c.parentElement;let see=true;new IntersectionObserver(e=>{see=e[0].isIntersecting}).observe(hd);
-const rs=()=>{W=hd.clientWidth;H=hd.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};rs();new ResizeObserver(rs).observe(hd);
-const mk=y=>({x:Math.random()*W,y:y??-10,r:1.2+Math.random()*2.8,v:.35+Math.random()*.9,w:Math.random()*6.28,a:.45+Math.random()*.45});
-for(let i=0;i<N;i++)fl.push(mk(Math.random()*H));
-const f=()=>{if(see&&!document.hidden){x.clearRect(0,0,W,H);for(const o of fl){o.y+=o.v;o.w+=.012;o.x+=Math.sin(o.w)*.45;if(o.y>H+10)Object.assign(o,mk());
-x.beginPath();x.arc(o.x,o.y,o.r,0,6.283);x.fillStyle='rgba(255,255,255,'+o.a+')';x.shadowColor='rgba(90,150,220,.55)';x.shadowBlur=4;x.fill();}}requestAnimationFrame(f)};f();})();
+/* Cánh hoa đào, hoa mai rơi nhẹ ở đầu trang, nằm sau chữ */
+(()=>{const c=document.getElementById('hoa'),x=c.getContext('2d'),hd=c.parentElement,dpr=Math.min(devicePixelRatio||1,2);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,N=innerWidth<760?16:34,R=Math.random,k=calm?.5:1;let W,H,see=true;
+const DAO=[['#ffd3df','#f27a9d'],['#ffe3ea','#f59ab5'],['#ffc2d3','#e85f88']],MAI=[['#ffe58a','#f5b916'],['#fff0b0','#f8c93a']];
+const mk=y=>{const mai=R()<.35,p=mai?MAI:DAO;return{x:R()*W,y:y??-20,r:5+R()*5,v:.35+R()*.55,w:R()*6.28,rot:R()*6.28,vr:(R()-.5)*.02,fl:R()*6.28,a:.7+R()*.3,mai,c:p[R()*p.length|0]}};
+const petal=o=>{const r=o.r;x.save();x.translate(o.x,o.y);x.rotate(o.rot);x.scale(.45+.55*Math.abs(Math.cos(o.fl)),1);x.globalAlpha=o.a;
+const g=x.createLinearGradient(0,-r,0,r);g.addColorStop(0,o.c[0]);g.addColorStop(1,o.c[1]);x.fillStyle=g;x.beginPath();x.moveTo(0,r);
+if(o.mai){x.bezierCurveTo(r*1.1,r*.3,r*.95,-r,0,-r);x.bezierCurveTo(-r*.95,-r,-r*1.1,r*.3,0,r)}
+else{x.bezierCurveTo(r*1.15,r*.25,r*.85,-r*.95,r*.22,-r);x.lineTo(0,-r*.68);x.lineTo(-r*.22,-r);x.bezierCurveTo(-r*.85,-r*.95,-r*1.15,r*.25,0,r)}
+x.fill();x.restore()};
+let fl=[];const draw=()=>{x.clearRect(0,0,W,H);fl.forEach(petal)};
+const rs=()=>{W=hd.clientWidth;H=hd.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);draw()};rs();
+for(let i=0;i<N;i++)fl.push(mk(R()*H));new ResizeObserver(rs).observe(hd);
+new IntersectionObserver(e=>{see=e[0].isIntersecting}).observe(hd);
+const f=()=>{if(see&&!document.hidden){for(const o of fl){o.y+=o.v*k;o.w+=.01*k;o.x+=(Math.sin(o.w)*.6+.12)*k;o.rot+=o.vr*k;o.fl+=.018*k;if(o.y>H+20||o.x>W+30)Object.assign(o,mk())}draw()}requestAnimationFrame(f)};f();})();
 /* Nhạc nền chữa lành (piano nhẹ + chuông) tự soạn bằng Web Audio (không dùng bài có bản quyền) */
 (()=>{const btn=document.getElementById('mus'),lab=document.getElementById('must');let au,on=false,fade;
 const VOL=.55;
